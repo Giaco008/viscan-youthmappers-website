@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viscan YouthMappers</title>
+<meta name="description" content="Viscan YouthMappers is a university-based student organization using collaborative, open-source and humanitarian mapping for community-centered action.">
+<meta property="og:title" content="Viscan YouthMappers">
+<meta property="og:description" content="We don't just build maps, we build mappers.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b2a1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Viscan YouthMappers","description":"University-based student organization for geospatial technology, collaborative and humanitarian mapping.","parentOrganization":{"@type":"CollegeOrUniversity","name":"Visayas State University"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="wrap head-row">
+    <a class="brand" href="#home" aria-label="Viscan YouthMappers home">
+      <span class="brand-mark" id="brandMark"></span>
+      <span class="brand-text"><b>Viscan</b> YouthMappers</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#events" data-nav="events">Events</a>
+      <a href="#news" data-nav="news">News</a>
+      <a href="#awards" data-nav="awards">Awards</a>
+      <a href="#people" data-nav="people">Our people</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <a href="#join" data-nav="join" class="btn btn-orange btn-sm">Join us</a>
+    </nav>
+  </div>
+</header>
+
+<div class="sysbar" id="sysbar" hidden></div>
+<main id="main" tabindex="-1"></main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand brand-light" href="#home"><span class="brand-mark" id="brandMark2"></span><span class="brand-text"><b>Viscan</b> YouthMappers</span></a>
+      <p id="footAff">A student chapter at Visayas State University.</p>
+      <p class="coords" id="footCoords"></p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="#about">About us</a><a href="#projects">Projects</a><a href="#events">Events &amp; activities</a><a href="#news">News &amp; publications</a><a href="#awards">Awards</a><a href="#people">Our people</a>
+    </div>
+    <div>
+      <h3>Get involved</h3>
+      <a href="#join">Become a member</a><a href="#contact">Partner with us</a><a href="https://www.openstreetmap.org" rel="noopener">OpenStreetMap</a><a href="https://www.youthmappers.org" rel="noopener">YouthMappers network</a>
+    </div>
+    <div>
+      <h3>Connect</h3>
+      <div id="footSocial"></div>
+      <a href="#admin" class="muted-link">Officer sign-in</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© <span id="yr"></span> Viscan YouthMappers</span>
+    <span>Map data contributions © OpenStreetMap contributors</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="modalTitle"></h2><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
