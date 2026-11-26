@@ -98,7 +98,15 @@ drop policy if exists "media: officers delete" on storage.objects;
 create policy "media: officers delete" on storage.objects
   for delete to authenticated using (bucket_id = 'media' and public.my_role() in ('super', 'website', 'content'));
 
--- 4. Make yourself Super Administrator ---------------------------------------
+-- 4. API permissions (row-level security above still decides which rows) ----
+grant usage on schema public to anon, authenticated;
+grant select, insert on public.docs to anon;
+grant select, insert, update, delete on public.docs to authenticated;
+grant select, update on public.profiles to authenticated;
+grant execute on function public.my_role() to anon, authenticated;
+grant execute on function public.can_write(text) to anon, authenticated;
+
+-- 5. Make yourself Super Administrator ---------------------------------------
 -- After you create your account on the website (Officer sign-in → Create account),
 -- run this line with your own email address:
 --   update public.profiles set role = 'super' where email = 'you@example.com';
