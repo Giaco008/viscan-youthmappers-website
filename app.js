@@ -489,7 +489,7 @@ function renderEvents() {
   const yrs = [...new Set(all.map(e => ayOf(e.start)).filter(Boolean))].sort().reverse();
   const yb = $('#evYears'); if (yb) { yb.hidden = up || yrs.length < 2; yb.innerHTML = ['All', ...yrs].map(y => `<button class="chip" data-eyear="${esc(y)}" aria-pressed="${(S.f.eyear || 'All') === y}">${y === 'All' ? 'All years' : 'AY ' + esc(y)}</button>`).join(''); $$('[data-eyear]', yb).forEach(b => b.onclick = () => { S.f.eyear = b.dataset.eyear; renderEvents(); }); }
   const list = all.filter(e => up || !S.f.eyear || S.f.eyear === 'All' || ayOf(e.start) === S.f.eyear).sort((a, b) => up ? String(a.start).localeCompare(String(b.start)) : String(b.start).localeCompare(String(a.start)));
-  el.innerHTML = loading() ? skel(1) : list.length ? `<div class="acts">${list.map(e => actRow({ kind: 'event', ref: e, date: e.start, title: e.title, type: e.type, where: e.venue, href: '#event-' + e.id })).join('')}</div>` : `<div class="empty"><h3>${up ? 'No upcoming events posted' : 'No past events yet'}</h3><p>${up ? 'Check back soon, or follow our social channels for announcements.' : 'Documentation of past activities will be archived here.'}</p></div>`;
+  el.innerHTML = loading() ? skel(1) : list.length ? `<div class="acts">${list.map(e => actRow({ kind: 'event', ref: e, date: e.start, title: e.title, type: e.type, where: e.venue, href: '#event-' + e.id, cover: e.cover })).join('')}</div>` : `<div class="empty"><h3>${up ? 'No upcoming events posted' : 'No past events yet'}</h3><p>${up ? 'Check back soon, or follow our social channels for announcements.' : 'Documentation of past activities will be archived here.'}</p></div>`;
 }
 V.events.after = () => {
   renderEvents();
