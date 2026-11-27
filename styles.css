@@ -987,3 +987,32 @@ a:hover .media img,.collage figure:hover img{transform:scale(1.05)}
 .ctl-list li span{display:flex;gap:6px}
 .ctl-list .btn-sm{min-height:34px;padding:0 12px}
 .ctl-theme{display:flex;flex-wrap:wrap;gap:4px 24px}
+
+/* ================= organization logos ================= */
+.org-band{position:relative;overflow:hidden;color:#e8f1ec;background:radial-gradient(900px 420px at 100% 0%,rgba(240,101,31,.22),transparent 60%),linear-gradient(135deg,#0b2a1c 0%,#123f2a 55%,#1b6644 100%)}
+.org-band h2{color:#fff}
+.org-band .kicker{color:#9fe0bc}
+.org-band .link-arrow{color:#ffb48a}
+.org-band .sec-head{margin-bottom:30px}
+.org-topo{position:absolute;right:-140px;top:-120px;width:760px;height:520px;color:#9fe0bc;opacity:.12;pointer-events:none}
+.org-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.org-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.org-grid{grid-template-columns:minmax(0,1fr)}}
+.org-grid.on-dark{margin-top:clamp(32px,4vw,56px);position:relative;z-index:1}
+.org{position:relative;display:flex;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:14px;background:#fff;color:#14201a;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.18);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.org::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--or);transition:width .5s var(--ease)}
+a.org:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,.28)}
+a.org:hover::after{width:100%}
+.org-logo{flex:0 0 128px;display:grid;place-items:center;height:84px;padding:8px;border-radius:10px;background:#f2f6f3;border:1px solid #e2eae5}
+.org-logo.dark{background:#155236;border-color:#155236}
+.org-logo img{max-width:100%;max-height:62px;width:auto;height:auto;object-fit:contain;transition:transform .4s var(--ease)}
+a.org:hover .org-logo img{transform:scale(1.06)}
+.org-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.org-name{font:700 15.5px/1.25 Poppins,sans-serif;color:#0b2a1c}
+.org-role{font-size:13.5px;color:#4b5a51;line-height:1.4}
+a.org .org-name::after{content:" ↗";color:var(--or);font-size:13px}
+@media(max-width:600px){.org-logo{flex-basis:92px;height:72px}.org-logo img{max-height:50px}}
+/* "awarded by" logos */
+.awc-by,.rx-b p{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.giver-logo{height:24px;width:auto;max-width:96px;object-fit:contain;background:#fff;border-radius:4px;padding:3px 5px;border:1px solid var(--rule)}
+.giver-logo.dark{background:var(--g800);border-color:var(--g800)}

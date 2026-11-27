@@ -289,8 +289,21 @@ function gallery(ids, title) {
 
 /* ---------- views ---------- */
 const V = {};
+/* organizations named on the site; logo files are official versions saved in images/logos.
+   An org without a logo yet shows its name until the file is added. dark = white logo that needs a dark tile. */
+const ORGS = [
+  { k: 'youthmappers', name: 'YouthMappers', logo: 'images/logos/youthmappers.jpg', url: 'https://www.youthmappers.org', role: 'The global network our chapter belongs to', match: /youthmappers/i },
+  { k: 'vsu', name: 'Visayas State University', logo: 'images/logos/vsu.png', dark: true, url: 'https://www.vsu.edu.ph', role: 'Our home university', match: /visayas state/i },
+  { k: 'gep', name: 'Geodetic Engineers of the Philippines – VSU Student Chapter', short: 'GEP–VSU Student Chapter', logo: 'images/logos/gep-vsu.jpg', url: '', role: 'Fellow student chapter at VSU' },
+  { k: 'osm', name: 'OpenStreetMap', logo: 'images/logos/osm.svg', url: 'https://www.openstreetmap.org', role: 'The open map our members contribute to' },
+  { k: 'usaid', name: 'USAID GeoCenter', logo: 'images/logos/usaid.svg', url: '', role: 'Co-sponsor of the YouthMappers chapter awards', match: /usaid/i },
+  { k: 'ait', name: 'Asian Institute of Technology', logo: 'images/logos/ait.svg', dark: true, url: 'https://ait.ac.th', role: 'Host of the Asian Summer School our members joined', match: /asian institute/i }
+];
+const orgTile = o => { const inner = `<span class="org-logo${o.dark ? ' dark' : ''}${o.logo ? '' : ' txt'}">${o.logo ? `<img src="${o.logo}" alt="${esc(o.name)}" loading="lazy" decoding="async">` : `<b>${esc(o.short || o.name)}</b>`}</span><span class="org-txt"><b class="org-name">${esc(o.short || o.name)}</b><span class="org-role">${esc(o.role)}</span></span>`; return o.url ? `<a class="org" href="${o.url}" rel="noopener" title="${esc(o.name)}">${inner}</a>` : `<div class="org" title="${esc(o.name)}">${inner}</div>`; };
+/* small logos for an award's "awarded by" line, e.g. "YouthMappers and USAID GeoCenter" shows both */
+const giverLogos = g => ORGS.filter(o => o.logo && o.match && o.match.test(String(g || ''))).map(o => `<img class="giver-logo${o.dark ? ' dark' : ''}" src="${o.logo}" alt="" title="${esc(o.name)}" loading="lazy">`).join('');
 /* home page sections the Super Administrator can reorder or hide (the hero always stays first) */
-const HOME_SECTIONS = [['merch', 'Merch launch banner'], ['intro', 'Who we are'], ['moments', 'Moments photo strip'], ['impact', 'Statistics (the work, in numbers)'], ['recognition', 'Recognition (awards)'], ['map', 'Where we map'], ['projects', 'Featured projects'], ['activities', 'Latest activities and mini calendar'], ['cta', 'Join us invitation']];
+const HOME_SECTIONS = [['merch', 'Merch launch banner'], ['intro', 'Who we are'], ['moments', 'Moments photo strip'], ['impact', 'Statistics (the work, in numbers)'], ['recognition', 'Recognition (awards)'], ['network', 'Our network (organization logos)'], ['map', 'Where we map'], ['projects', 'Featured projects'], ['activities', 'Latest activities and mini calendar'], ['cta', 'Join us invitation']];
 const homeOrder = () => { const keys = HOME_SECTIONS.map(s => s[0]), saved = (Array.isArray(S.set.homeOrder) ? S.set.homeOrder : []).filter(k => keys.includes(k)); return saved.concat(keys.filter(k => !saved.includes(k))); };
 function homeArrange(html) {
   const parts = html.split(/<!--§(\w+)-->/), hero = parts[0], chunk = {};
@@ -386,10 +399,11 @@ V.home = () => {
       ${hon.length ? `<div class="rx-big alt"><b class="tnum">${hon.length}</b><span>individual honours earned by our members</span></div>` : ''}
       ${rest.length ? `<ul class="rx-list">${rest.map(a => `<li><span class="rx-y">${esc(a.year)}</span><span><b>${esc(a.title)}</b>${esc(a.giver)}</span></li>`).join('')}</ul>` : ''}
     </div>
-    <div class="rx-cards n${shown.length}">${shown.map((a, i) => `<a class="rx-card${i === 0 ? ' lead' : ''}" href="#awards"><div class="rx-ph"><img src="${esc(srcOf(a.photo))}" alt="${esc(a.title)}" loading="lazy"><span class="rx-yb">${esc(a.year)}</span></div><div class="rx-b"><span class="tag">${esc(a.level || 'Award')}</span><h3>${esc(a.title)}</h3><p>${esc(a.giver)}</p></div></a>`).join('')}</div>
+    <div class="rx-cards n${shown.length}">${shown.map((a, i) => `<a class="rx-card${i === 0 ? ' lead' : ''}" href="#awards"><div class="rx-ph"><img src="${esc(srcOf(a.photo))}" alt="${esc(a.title)}" loading="lazy"><span class="rx-yb">${esc(a.year)}</span></div><div class="rx-b"><span class="tag">${esc(a.level || 'Award')}</span><h3>${esc(a.title)}</h3><p>${giverLogos(a.giver)}<span>${esc(a.giver)}</span></p></div></a>`).join('')}</div>
   </div>
 </div></section>`;
 })()}
+<!--§network--><section class="band org-band">${topoSVG("vym-network", "org-topo")}<div class="wrap" style="position:relative"><div class="sec-head"><div><div class="kicker">Our network</div><h2>The organizations around our work</h2></div><a class="link-arrow" href="#about">About our network</a></div><div class="org-grid">${ORGS.map(orgTile).join("")}</div></div></section>
 <!--§map--><section class="where" aria-label="Where we map">
   <div class="map map-xl" id="homeMap"></div>
   <div class="where-card"><div class="kicker">Where we map</div><h2>Home base: ${esc(st.university || 'Visayas State University')}</h2><p>Our projects start on campus and reach the communities of Leyte. Drag to explore; every marker is a mapped project.</p><div class="map-foot" id="homeMapFoot"></div><a class="link-arrow" href="#projects">See all projects on the map</a></div>
@@ -489,7 +503,7 @@ ${glance.length ? `<div class="wrap"><div class="ab-glance" style="--n:${glance.
   <div><p class="lede">YouthMappers is a global network of university student chapters that create and use open geospatial data, largely through OpenStreetMap, to support humanitarian and development work.</p>
   ${st.network ? paras(st.network) : '<p>Details of our chapter registration and network activities will be published by the officers.</p>'}
   <p><a class="btn btn-orange" href="https://www.youthmappers.org" rel="noopener">Visit youthmappers.org ↗</a></p></div>
-</div>${ICON.glob.replace('<svg', '<svg class="ab-globe" aria-hidden="true"')}</section>`;
+</div><div class="wrap"><div class="org-grid on-dark">${ORGS.map(orgTile).join("")}</div></div>${ICON.glob.replace('<svg', '<svg class="ab-globe" aria-hidden="true"')}</section>`;
 };
 V.about.after = () => {
   const cs = $$('.ab-glance [data-count]');
@@ -599,7 +613,7 @@ V.project.after = id => {
 const splitRole = line => { const m = String(line).split(/\s+[—–-]\s+/); return m.length > 1 ? [m[0], m.slice(1).join(' — ')] : ['', m[0]]; };
 const presidentOf = t => { const l = arr(t.officers).find(x => /^president\b/i.test(splitRole(x)[0])); return l ? splitRole(l)[1] : ''; };
 const initials = n => String(n || '?').replace(/^(Dr|Engr|Mr|Ms|Mrs|Prof|Sir|Ma'am)\.?\s+/i, '').split(/\s+/).filter(w => /^[A-Za-zÀ-ÿ]/.test(w)).map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
-const awCard = a => { const ln = safeUrl(a.link), ph = srcOf(a.photo); return `<article class="awc${ph ? '' : ' no-ph'}">${ph ? `<div class="media aw-img">${img(a.photo, a.title)}</div>` : `<div class="awc-medal" aria-hidden="true">${ICON.award}</div>`}<div class="awc-body"><div class="meta"><span class="tag">${esc(a.level || 'Award')}</span></div><h3>${esc(a.title)}</h3><p class="awc-by">${esc(a.giver)}</p>${a.description ? `<p class="awc-d">${esc(a.description)}</p>` : ''}${ln ? `<a class="link-arrow small" href="${esc(ln)}" rel="noopener">Source</a>` : ''}</div></article>`; };
+const awCard = a => { const ln = safeUrl(a.link), ph = srcOf(a.photo); return `<article class="awc${ph ? '' : ' no-ph'}">${ph ? `<div class="media aw-img">${img(a.photo, a.title)}</div>` : `<div class="awc-medal" aria-hidden="true">${ICON.award}</div>`}<div class="awc-body"><div class="meta"><span class="tag">${esc(a.level || 'Award')}</span></div><h3>${esc(a.title)}</h3><p class="awc-by">${giverLogos(a.giver)}<span>${esc(a.giver)}</span></p>${a.description ? `<p class="awc-d">${esc(a.description)}</p>` : ''}${ln ? `<a class="link-arrow small" href="${esc(ln)}" rel="noopener">Source</a>` : ''}</div></article>`; };
 function awardsList(list) {
   const years = [...new Set(list.map(a => String(a.year)))].sort((a, b) => b.localeCompare(a));
   return years.map(y => { const L = list.filter(a => String(a.year) === y); return `<div class="aw-year"><div class="aw-y"><span>${esc(y)}</span><small>${L.length} award${L.length === 1 ? '' : 's'}</small></div><div class="awc-grid">${L.map(awCard).join('')}</div></div>`; }).join('');
@@ -1528,7 +1542,7 @@ function reveal(root) {
   revealIO?.disconnect();
   revealIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
   const fold = innerHeight * .92;
-  const sel = '.sec-head, .intro > *, .pillar, .stat, .aw-chip, .feat-main, .feat-item, .act, .pcard, .lead-story, .where-card, .cta .wrap > *, .vm > div, .values > div, .olist li, .timeline li, .benefits > div, .person, .aw-year, .split > div, .people-group > h2, .term, .prose section, .facts, .contact-list li, .mlist div, .officer, .ab-tl > li, .ab-obj li, .ab-link, .ab-ph, .ab-glance > div, .awc, .hon, .aw-sum-grid > div, .aw-lead-grid > *, .merch-card, .merch-how > div, .sx-intro, .sx-tile, .rx-sum, .rx-card, .rx-list li, .pj-card, .pj-spot, .pj-sum-grid > *';
+  const sel = '.sec-head, .intro > *, .pillar, .stat, .aw-chip, .feat-main, .feat-item, .act, .pcard, .lead-story, .where-card, .cta .wrap > *, .vm > div, .values > div, .olist li, .timeline li, .benefits > div, .person, .aw-year, .split > div, .people-group > h2, .term, .prose section, .facts, .contact-list li, .mlist div, .officer, .ab-tl > li, .ab-obj li, .ab-link, .ab-ph, .ab-glance > div, .awc, .hon, .aw-sum-grid > div, .aw-lead-grid > *, .merch-card, .merch-how > div, .sx-intro, .sx-tile, .rx-sum, .rx-card, .rx-list li, .pj-card, .pj-spot, .pj-sum-grid > *, .org';
   $$(sel, root).forEach(el => {
     if (el.closest('.admin, .modal, .cal') || el.getBoundingClientRect().top < fold) return;
     const sib = el.parentElement ? [...el.parentElement.children].filter(c => c.matches(sel)) : [];
