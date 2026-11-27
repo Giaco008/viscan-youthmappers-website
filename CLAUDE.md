@@ -22,6 +22,9 @@ Live: https://viscan-youthmappers-website.vercel.app
 - Images: `@images/<name>.jpg` = bundled file in `images/`; uploaded images are full Supabase public URLs under `/storage/v1/object/public/media/`. Resolved by `srcOf()` in app.js.
 - Dates may be `YYYY`, `YYYY-MM` or `YYYY-MM-DD` (unknown day/month); use the `precision()`, `fmtDate`, `ayOf`, `yearOf` helpers.
 - Collections: projects, events, news, awards, people, terms (officers per academic year), site/settings, applications + messages (anonymous insert-only from Join/Contact forms).
+- `site/merch` holds the merch shop (enabled flag, headline, order link, how-to text, `items` array); edited in Dashboard → Merch, shown at `#merch`. Kept in the `site` collection so existing RLS applies.
+- Page header photos are settings keys `bgAbout`, `bgProjects`, `bgEvents`, `bgNews`, `bgAwards`, `bgPeople`, `bgJoin`, `bgContact`, `bgMerch` (+ `…Pos` = top/center/bottom), edited by the Super Administrator in Dashboard → Page backgrounds. `#calendar` opens Events on the calendar tab.
+- Dashboard → Website controls (Super Administrator only) writes settings keys: `annOn/annText/annLink/annLabel/annTone/annUntil` (announcement bar), `homeOrder`/`homeHidden` (home sections, keyed by the `<!--§key-->` markers in `V.home`), `navHidden` (menu pages), `theme` ('' = follow device, 'light', 'dark'). It also offers a JSON backup download of public content.
 
 ## Roles (enforced in the database)
 `profiles.role` ∈ `super` (Super Administrator), `website` (Website Administrator), `content` (Content Editor). Super admin assigns roles in the dashboard → Roles and access.
